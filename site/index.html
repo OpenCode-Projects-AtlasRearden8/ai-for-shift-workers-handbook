@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Shift Worker's AI Handbook</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; background: #f7f7f7; }
+  header { background: #0f62fe; color: #fff; padding: 1.5rem 1rem; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 0.25rem 0 0; opacity: 0.95; font-size: 0.95rem; }
+  nav { background: #fff; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 100; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  nav li { flex: 1 1 200px; }
+  nav a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: #1a1a1a; font-weight: 600; border-bottom: 2px solid transparent; }
+  nav a:hover { background: #f0f0f0; border-bottom-color: #0f62fe; }
+  main { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+  section { margin-bottom: 3rem; background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  h2 { color: #0f62fe; border-bottom: 2px solid #0f62fe; padding-bottom: 0.5rem; margin-top: 0; }
+  h3 { color: #1a1a1a; margin-top: 1.5rem; }
+  p { margin: 0.75rem 0; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin: 0.4rem 0; }
+  code { background: #f0f0f0; padding: 0.1rem 0.4rem; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; }
+  pre { background: #f0f0f0; padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; }
+  pre code { background: none; padding: 0; font-size: 0.85rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #ccc; padding: 0.6rem; text-align: left; font-size: 0.9rem; }
+  th { background: #f0f0f0; }
+  .prompt { background: #f0f0f0; padding: 1rem; border-radius: 6px; margin: 1rem 0; border-left: 4px solid #0f62fe; font-size: 0.9rem; }
+  .prompt b { color: #0f62fe; }
+  .warn { background: #fff3cd; border-left: 4px solid #ffc107; padding: 0.75rem; border-radius: 4px; margin: 1rem 0; font-size: 0.9rem; }
+  .tip { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 0.75rem; border-radius: 4px; margin: 1rem 0; font-size: 0.9rem; }
+  .cta { background: #28a745; color: #fff; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 1rem; }
+  .cta:hover { background: #218838; }
+  footer { background: #1a1a1a; color: #fff; padding: 2rem 1rem; margin-top: 2rem; }
+  footer a { color: #0f62fe; }
+  footer p { margin: 0.25rem 0; }
+  .doc-link { color: #0f62fe; text-decoration: none; font-weight: 600; }
+  .doc-link:hover { text-decoration: underline; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1rem; }
+  .card h4 { margin-top: 0; color: #0f62fe; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>The Shift Worker's AI Handbook</h1>
+  <p>Plain-English, step-by-step guides for healthcare and service industry shift workers using AI to manage fatigue, plan rest, automate shift notes, coordinate with family, and handle last-minute changes.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#quick-start">Quick Start (30 min)</a></li>
+    <li><a href="#fatigue-rest">Fatigue &amp; Rest</a></li>
+    <li><a href="#shift-notes">Shift Notes &amp; Handoffs</a></li>
+    <li><a href="#family-coordination">Family Coordination</a></li>
+    <li><a href="#last-minute-changes">Last-Minute Changes</a></li>
+    <li><a href="#prompt-library">Copy-Paste Prompts</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="introduction">
+  <h2>Welcome</h2>
+  <p>This handbook is for shift workers — nurses, CNAs, respiratory therapists, EMTs, restaurant workers, retail staff, warehouse workers — who work rotating, night, or irregular schedules.</p>
+  <p>You do not need to code. You do not need to pay for anything. You need a phone or computer and about 30 minutes.</p>
+  <p>Each section has copy-paste prompts. Paste them into ChatGPT, Claude, Gemini, or a local AI like Ollama. Adapt them to your own schedule.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>Manage Fatigue</h4>
+      <p>Build a sleep-wake schedule tied to your actual roster, not a generic "8 hours" ideal.</p>
+    </div>
+    <div class="card">
+      <h4>Automate Shift Notes</h4>
+      <p>Structured handoff templates that reduce errors — nothing falls through the cracks.</p>
+    </div>
+    <div class="card">
+      <h4>Coordinate with Family</h4>
+      <p>Availability windows so your partner knows when you're reliably home.</p>
+    </div>
+    <div class="card">
+      <h4>Handle Changes</h4>
+      <p>"What-if" plans for mandatory overtime, shift swaps, and sick calls.</p>
+    </div>
+  </div>
+  <p><em>Important: This handbook is educational only. It is not medical advice. If you have a health condition affecting your sleep or shift work, consult a qualified healthcare professional.</em></p>
+</section>
+
+<section id="quick-start">
+  <h2>Your First 30 Minutes</h2>
+  <h3>Step 1: Pick an AI tool (5 min)</h3>
+  <ul>
+    <li><strong>Easiest (cloud, free):</strong> <a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, or <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>.</li>
+    <li><strong>Most private (local, free):</strong> Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, run <code>ollama pull mistral</code>, then <code>ollama run mistral</code>.</li>
+  </ul>
+  <h3>Step 2: Run your first prompt (10 min)</h3>
+  <p>Copy Prompt 1 from the <a href="#prompt-library">prompt library</a>. Paste your actual roster.</p>
+  <div class="prompt">
+    <b>Example roster:</b><br>
+    Mon: Night shift 7pm-7am<br>
+    Tue: Night shift 7pm-7am<br>
+    Wed: Off<br>
+    Thu: Day shift 7am-3pm<br>
+    Fri: Off<br>
+    Sat: Off<br>
+    Sun: Off
+  </div>
+  <p>Hit enter. Save the output table to your phone notes.</p>
+  <h3>Step 3: Build family availability windows (10 min)</h3>
+  <p>Copy Prompt 8. Paste your schedule and family info. Save the table.</p>
+  <h3>Step 4: Send your partner the Sunday text (5 min)</h3>
+  <p>Copy Prompt 9 output and send it to your partner tonight.</p>
+  <a href="#prompt-library" class="cta">Go to Prompt Library</a>
+</section>
+
+<section id="fatigue-rest">
+  <h2>Managing Fatigue &amp; Planning Rest</h2>
+  <p>Shift work destroys sleep hygiene if you don't have a system. Use AI to design a Fatigue Recovery Plan tied to your actual roster.</p>
+  <h3>Prompt: Your sleep-wake schedule</h3>
+  <div class="prompt">
+    Paste Prompt 1 from the <a href="#prompt-library">prompt library</a> with your roster.
+  </div>
+  <table>
+    <tr><th>Day</th><th>Wake</th><th>Sleep</th><th>Notes</th></tr>
+    <tr><td>Mon</td><td>8am</td><td>10pm</td><td>2hr post-shift recovery</td></tr>
+    <tr><td>Tue</td><td>9am</td><td>8pm</td><td>Block: family dinner 6-7pm</td></tr>
+    <tr><td>Wed</td><td>8am</td><td>11pm</td><td>Recovery sleep before night shift</td></tr>
+  </table>
+  <div class="warn"><strong>Privacy:</strong> Never paste patient names, birthdates, MRNs, room numbers, or exact diagnosis details into any AI tool. Use placeholders like [Patient A], [Room X].</div>
+</section>
+
+<section id="shift-notes">
+  <h2>Automating Shift Notes &amp; Handoffs</h2>
+  <p>Clear handoffs save lives. Messy handoffs cause errors. Use AI to create consistent, professional shift notes.</p>
+  <h3>Prompt: Nurse handoff template</h3>
+  <div class="prompt">
+    Paste Prompt 4 from the <a href="#prompt-library">prompt library</a>.
+  </div>
+  <table>
+    <tr><th>Patient</th><th>Status</th><th>Tasks Due</th><th>Flags / Follow-up</th></tr>
+    <tr><td>[Patient A]</td><td>Stable</td><td>Wound check 0600</td><td>Isolation precautions</td></tr>
+    <tr><td>[Patient B]</td><td>Pending labs</td><td>Pain meds 0400</td><td>Family update needed</td></tr>
+  </table>
+  <div class="warn"><strong>HIPAA reminder:</strong> Never paste identifying patient information into AI. Use placeholders only.</div>
+</section>
+
+<section id="family-coordination">
+  <h2>Coordinating Schedules with Family</h2>
+  <p>Shift work makes family calendars feel impossible. Build an Availability Window system — blocks of time when you're reliably available — instead of syncing minute-by-minute.</p>
+  <h3>Prompt: Family availability windows</h3>
+  <div class="prompt">
+    Paste Prompt 8 from the <a href="#prompt-library">prompt library</a> with your real schedule.
+  </div>
+  <table>
+    <tr><th>Time Block</th><th>You Available?</th><th>Partner Available?</th><th>Neither Available?</th></tr>
+    <tr><td>Tue 4pm-7pm</td><td>Yes (awake before night shift)</td><td>No (at work)</td><td>No</td></tr>
+    <tr><td>Wed 7am-3pm</td><td>No (at day shift)</td><td>Yes (evenings)</td><td>No</td></tr>
+    <tr><td>Sun all day</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  </table>
+  <div class="tip"><strong>Tip:</strong> Send the Prompt 9 text to your partner every Sunday night. Review the what-if plan (Prompt 10) once a month.</div>
+</section>
+
+<section id="last-minute-changes">
+  <h2>Handling Last-Minute Changes</h2>
+  <p>Mandatory overtime. Shift swaps. Sick calls. When the plan breaks, use AI as your schedule emergency room.</p>
+  <h3>Prompt: Emergency re-plan</h3>
+  <div class="prompt">
+    Paste Prompt 11 from the <a href="#prompt-library">prompt library</a> with your new shift details.
+  </div>
+  <h4>Emergency Shift Change Kit — fill this out now</h4>
+  <div class="prompt">
+    Childcare backup: ________ Phone: ________<br>
+    Partner contact: ________ Phone: ________<br>
+    Supervisor contact: ________ Phone: ________<br>
+    Coworker for swaps: ________ Phone: ________<br>
+    My usual sleep window: ________ to ________<br>
+    My caffeine cutoff: ________<br>
+    If called in with &lt;4hrs notice:<br>
+    1. ________<br>
+    2. ________<br>
+    3. ________
+  </div>
+</section>
+
+<section id="prompt-library">
+  <h2>Copy-Paste Prompt Library</h2>
+  <p>Save these in your phone notes or print them. Every prompt is copy-ready.</p>
+  <ul>
+    <li><strong>Prompt 1:</strong> Generate personal sleep-wake schedule</li>
+    <li><strong>Prompt 2:</strong> Fatigue score per shift</li>
+    <li><strong>Prompt 3:</strong> Pre-shift readiness checklist</li>
+    <li><strong>Prompt 4:</strong> Nurse shift handoff template</li>
+    <li><strong>Prompt 5:</strong> Turn rough notes into handoff</li>
+    <li><strong>Prompt 6:</strong> Retail shift handoff template</li>
+    <li><strong>Prompt 7:</strong> Family day summary</li>
+    <li><strong>Prompt 8:</strong> Family availability windows</li>
+    <li><strong>Prompt 9:</strong> Weekly family text update</li>
+    <li><strong>Prompt 10:</strong> What-if plan for changes</li>
+    <li><strong>Prompt 11:</strong> Emergency re-plan for overtime</li>
+    <li><strong>Prompt 12:</strong> Shift swap script</li>
+    <li><strong>Prompt 13:</strong> Emergency Shift Change Kit</li>
+    <li><strong>Prompt 14:</strong> Full fatigue-recovery plan</li>
+  </ul>
+  <p><a href="docs/prompt-library.md" class="doc-link">Read full prompt library &rarr;</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>The Shift Worker's AI Handbook</strong> &mdash; Educational guide for shift workers.</p>
+  <p>Created by Asdale Dynamics, LLC &mdash; beginner-friendly AI education, books, and guides.</p>
+  <p>This handbook is educational only and is not medical advice.</p>
+  <p>&copy; 2026 Asdale Dynamics, LLC. Licensed under the MIT License.</p>
+</footer>
+
+</body>
+</html>
